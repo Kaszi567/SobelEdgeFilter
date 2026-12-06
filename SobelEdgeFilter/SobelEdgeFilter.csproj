@@ -6,13 +6,24 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
-    <Configurations>Debug;Release;SobelEdgeFilter</Configurations>
+    <Configurations>Debug;Release</Configurations>
     <Platforms>AnyCPU;x64</Platforms>
   </PropertyGroup>
 
 	<ItemGroup>
 		<None Include="..\x64\$(Configuration)\SobelLibAsm.dll"
 			  Link="SobelLibAsm.dll"
+			  CopyToOutputDirectory="PreserveNewest" />
+	</ItemGroup>
+
+	<!-- Biblioteka C#: budowana przed GUI, ale NIE podpięta jako referencja
+	     (ReferenceOutputAssembly=false), więc MSBuild/XAML jej nie wczytuje.
+	     DLL kopiujemy do folderu programu i ładujemy dynamicznie (Assembly.LoadFrom). -->
+	<ItemGroup>
+		<ProjectReference Include="..\SobelLibCs\SobelLibCs.csproj"
+		                  ReferenceOutputAssembly="false" />
+		<None Include="..\SobelLibCs\bin\$(Platform)\$(Configuration)\net10.0\SobelLibCs.dll"
+			  Link="SobelLibCs.dll"
 			  CopyToOutputDirectory="PreserveNewest" />
 	</ItemGroup>
 
